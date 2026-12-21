@@ -48,8 +48,34 @@ nav .btn{min-height:44px;padding:0 18px;font-size:14px}
 .hero p.lead{font-size:clamp(18px,1.6vw,20px);color:#c2cbe2;margin:22px 0 32px;max-width:32em}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px}
 .hero .tag{display:inline-block;font:600 14px Montserrat,sans-serif;color:var(--cyan);margin-bottom:18px}
-.hero svg{width:100%;height:auto;display:block}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:480px;margin:0 auto}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.stage{--mx:0;--my:0;position:relative;aspect-ratio:560/520;width:100%;max-width:540px;margin:0 auto;perspective:900px}
+.stage .glow{position:absolute;width:70%;aspect-ratio:1;left:calc(15% + var(--mx)*14%);top:calc(10% + var(--my)*14%);border-radius:50%;background:radial-gradient(circle,rgba(58,171,205,.42),rgba(58,171,205,0) 65%);transition:left .4s ease-out,top .4s ease-out}
+.circ{position:absolute;inset:0;width:100%;height:100%;transform:translate(calc(var(--mx)*-12px),calc(var(--my)*-12px));transition:transform .4s ease-out}
+.pulses use{stroke-dasharray:22 600;stroke-dashoffset:22;animation:run 3.2s linear infinite;animation-delay:var(--d)}
+@keyframes run{to{stroke-dashoffset:-400}}
+.chat{position:absolute;left:12%;right:12%;top:13%;bottom:15%;background:#fff;color:#121e43;border-radius:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;transform:rotateY(calc(var(--mx)*7deg)) rotateX(calc(var(--my)*-7deg)) translate(calc(var(--mx)*8px),calc(var(--my)*8px));transition:transform .4s ease-out}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(90deg,#1f6fa8,#3aabcd);color:#fff}
+.ch img{width:34px;height:34px;border-radius:50%;background:#fff;padding:3px}
+.ch b{display:block;font:700 14px Montserrat,sans-serif}.ch span{display:block;font-size:12.5px;color:#e6fbe5}
+.ch i{margin-left:auto;width:9px;height:9px;border-radius:50%;background:#5cba5a;box-shadow:0 0 0 4px rgba(92,186,90,.25)}
+.cb{flex:1;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:#eef3f9;overflow:hidden}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;animation:pop .35s ease-out both;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:#d8f5d3;border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(18,30,67,.12)}
+.msg small{display:block;font-size:11px;color:#6a7390;margin-top:2px;text-align:right}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:#8a93ad;animation:blink 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25;transform:translateY(-2px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.cur::after{content:"";display:inline-block;width:2px;height:1em;background:#1f6fa8;margin-left:2px;vertical-align:-2px;animation:blink .8s infinite}
+.cf{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #e2e6ef;color:#8a93ad;font-size:13px}
+.cf svg{margin-left:auto;width:20px;height:20px;color:#5cba5a}
+.ia{position:absolute;right:4%;top:4%;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#3aabcd,#1f6fa8);display:grid;place-items:center;font:800 24px Montserrat,sans-serif;color:#fff;box-shadow:0 14px 30px -10px rgba(58,171,205,.7);transform:translate(calc(var(--mx)*22px),calc(var(--my)*22px));transition:transform .4s ease-out;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{margin-top:-8px}}
+.toast{position:absolute;left:2%;bottom:3%;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;color:#121e43;font:700 14px Montserrat,sans-serif;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transform:translate(calc(var(--mx)*16px),calc(var(--my)*16px));transition:transform .4s ease-out,opacity .4s}
+.toast svg{width:20px;height:20px;padding:3px;border-radius:50%;background:#5cba5a;color:#fff;flex:none}
+.toast.go{animation:toast 3.4s ease both}
+@keyframes toast{0%{opacity:0;margin-bottom:-14px}12%,85%{opacity:1;margin-bottom:0}100%{opacity:.85}}
 
 .facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 40px}
 .facts strong{display:block;font:800 clamp(26px,2.6vw,34px)/1.1 Montserrat,sans-serif}
@@ -71,11 +97,41 @@ nav .btn{min-height:44px;padding:0 18px;font-size:14px}
 .svc li+li{margin-top:4px}
 
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
-.step b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font:800 22px Montserrat,sans-serif;color:#fff;margin-bottom:18px}
-.step p{color:var(--mute);margin-top:8px;font-size:16px}
-.steps::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:3px;background:var(--flow);z-index:0;opacity:.5}
 .step{position:relative;z-index:1}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+.step b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font:800 22px Montserrat,sans-serif;color:#fff;margin-bottom:18px;background:var(--c);animation:hit 8s infinite;animation-delay:var(--h)}
+@keyframes hit{0%,12%,100%{transform:scale(1);box-shadow:0 0 0 0 transparent}4%{transform:scale(1.2);box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 28%,transparent)}}
+.step p{color:var(--mute);margin-top:8px;font-size:16px}
+.track{position:absolute;top:26px;left:28px;right:calc(25% - 46px);height:5px;border-radius:3px;background:var(--line);z-index:0}
+.track .fill{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--flow);background-size:var(--tw,900px) 100%;animation:fill 8s linear infinite}
+.track .dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:4px solid var(--blue);box-shadow:0 0 0 6px rgba(58,171,205,.25);animation:dot 8s linear infinite}
+@keyframes fill{0%{width:0}75%,92%{width:100%;opacity:1}100%{width:100%;opacity:0}}
+@keyframes dot{0%{left:0;border-color:#1f6fa8}25%{border-color:#3aabcd}50%{border-color:#5cba5a}75%,92%{left:100%;border-color:#f09e2e;opacity:1}100%{left:100%;opacity:0}}
+.scene{aspect-ratio:200/130;border-radius:18px;background:var(--soft);margin-bottom:18px;overflow:hidden;border:1px solid var(--line)}
+.scene svg{width:100%;height:100%;display:block}
+.scene .pap{fill:var(--card);stroke:var(--line);stroke-width:2}
+.scene .ln{stroke:var(--line);stroke-width:5;stroke-linecap:round}
+.scene .fig{stroke:var(--ink);stroke-width:4;stroke-linecap:round;fill:none}
+.sv{transform-box:fill-box}
+.mag{animation:mag 5s ease-in-out infinite}
+@keyframes mag{0%,100%{transform:translate(0,0)}30%{transform:translate(70px,6px)}60%{transform:translate(36px,40px)}}
+.hl{animation:hl 5s ease-in-out infinite}.hl.h2{animation-delay:-3.3s}.hl.h3{animation-delay:-1.6s}
+@keyframes hl{0%,100%{opacity:0}15%,30%{opacity:1}45%{opacity:0}}
+.arm{transform-origin:62px 62px;animation:arm .9s ease-in-out infinite alternate}
+@keyframes arm{from{transform:rotate(-14deg)}to{transform:rotate(8deg)}}
+.draw{stroke-dasharray:140;stroke-dashoffset:140;animation:draw 5s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:140}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.gb{transform-origin:bottom;transform-box:fill-box;animation:grow 5s ease-out infinite}.gb:nth-of-type(2){animation-delay:.3s}.gb:nth-of-type(3){animation-delay:.6s}
+@keyframes grow{0%,10%{transform:scaleY(0)}45%,88%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.code rect{transform-origin:left;transform-box:fill-box;animation:type 6s steps(10,end) infinite both}
+@keyframes type{0%{transform:scaleX(0)}12%,80%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.gear{transform-origin:center;transform-box:fill-box;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blink{animation:blink 1s steps(1) infinite}
+.coin{animation:coin 3s ease-out infinite;opacity:0}
+@keyframes coin{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-34px)}}
+.exp{stroke-dasharray:190;stroke-dashoffset:190;animation:exp 5s ease-in infinite}
+@keyframes exp{0%{stroke-dashoffset:190}60%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.track{display:none}.step b{animation:none}}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 
 
@@ -123,7 +179,22 @@ form .btn.go{justify-self:start}
 .social{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,4vw,48px)}
 .so{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;width:120px;text-align:center}
 .so i{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--c);color:var(--f,#fff);box-shadow:0 18px 34px -16px var(--c);transition:transform .2s}
-.so:hover i{transform:translateY(-4px) scale(1.05)}
+.so i{position:relative}
+.so svg{animation:var(--an) 3.6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.so:hover svg{animation-duration:1.2s}
+.so:hover i{transform:translateY(-4px) scale(1.06)}
+@keyframes hop{0%,40%,100%{transform:translateY(0)}10%{transform:translateY(-9px)}20%{transform:translateY(0)}27%{transform:translateY(-4px)}}
+@keyframes snap{0%,45%,100%{transform:scale(1)}50%{transform:scale(.8)}58%{transform:scale(1.15)}66%{transform:scale(1)}}
+@keyframes tilt{0%,40%,100%{transform:rotate(0)}10%{transform:rotate(-16deg)}22%{transform:rotate(14deg)}32%{transform:rotate(-6deg)}}
+@keyframes twirl{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(360deg)}}
+@keyframes ring{0%,50%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-16deg)}10%,20%,30%{transform:rotate(16deg)}35%{transform:rotate(0)}}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(4px,-6px) rotate(-8deg)}60%{transform:translate(-3px,-2px) rotate(4deg)}}
+.so[data-a=ig] i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:0;animation:flash 3.6s infinite;animation-delay:var(--dl)}
+@keyframes flash{0%,49%,60%,100%{opacity:0}52%{opacity:.7}}
+.so[data-a=wa] i::after{content:"1";position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#e4002b;color:#fff;font:700 13px/24px Montserrat,sans-serif;animation:badge 3.6s infinite;animation-delay:var(--dl)}
+@keyframes badge{0%,8%{transform:scale(0)}14%{transform:scale(1.25)}20%,90%{transform:scale(1)}100%{transform:scale(0)}}
+.so[data-a=mail] i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:wave 3.6s infinite;animation-delay:var(--dl)}
+@keyframes wave{0%{opacity:.8;transform:scale(.9)}60%,100%{opacity:0;transform:scale(1.3)}}
 .so svg{width:44px;height:44px}
 .so b{font:700 16px Montserrat,sans-serif}
 .so span{font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin-top:-8px}
@@ -147,9 +218,7 @@ footer .logo img{background:#fff;border-radius:10px;padding:3px}
 .wa::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:ring 2.4s ease-out infinite}
 @keyframes ring{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 @media(max-width:600px){.wa{width:60px;padding:0;justify-content:center}.wa span{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-.pulse{animation:p 2.6s ease-in-out infinite}
-@keyframes p{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw,.exp{stroke-dashoffset:0!important}.hl{opacity:.35}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -178,37 +247,27 @@ footer .logo img{background:#fff;border-radius:10px;padding:3px}
         <a class="btn" href="#servicos">Ver soluções</a>
       </div>
     </div>
-    <svg viewBox="0 0 560 480" role="img" aria-label="Ilustração de um chip de IA conectado por circuitos a uma seta em gradiente que sobe">
-      <defs>
-        <linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#1f6fa8"/><stop offset=".35" stop-color="#3aabcd"/><stop offset=".7" stop-color="#5cba5a"/><stop offset="1" stop-color="#f09e2e"/></linearGradient>
-        <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aabcd"/><stop offset="1" stop-color="#1f6fa8"/></linearGradient>
-        <radialGradient id="glow"><stop offset="0" stop-color="#3aabcd" stop-opacity=".45"/><stop offset="1" stop-color="#3aabcd" stop-opacity="0"/></radialGradient>
-      </defs>
-      <circle cx="250" cy="230" r="230" fill="url(#glow)"/>
-      <g fill="none" stroke-width="3" stroke-linecap="round">
-        <g stroke="#3aabcd"><path d="M200 160V90l-30-30V30M230 160V60M260 160V100l30-30V40M140 210H80l-30-30M140 240H40M140 270H90l-30 30"/></g>
-        <g stroke="#5cba5a"><path d="M200 320v60l-30 30v30M230 320v90M260 320v50l30 30v30M320 210h50l30-30M320 270h70"/></g>
-      </g>
-      <g fill="#121e43" stroke-width="3">
-        <g stroke="#3aabcd"><circle cx="170" cy="26" r="7"/><circle cx="230" cy="54" r="7"/><circle cx="290" cy="36" r="7"/><circle cx="46" cy="176" r="7"/><circle cx="34" cy="240" r="7"/><circle cx="56" cy="304" r="7"/></g>
-        <g stroke="#5cba5a"><circle cx="170" cy="446" r="7"/><circle cx="230" cy="416" r="7"/><circle cx="290" cy="436" r="7"/><circle cx="404" cy="176" r="7"/><circle cx="396" cy="270" r="7"/></g>
-      </g>
-      <g fill="#3aabcd"><rect x="186" y="146" width="6" height="16" rx="2"/><rect x="216" y="146" width="6" height="16" rx="2"/><rect x="246" y="146" width="6" height="16" rx="2"/><rect x="276" y="146" width="6" height="16" rx="2"/></g>
-      <rect x="140" y="160" width="180" height="160" rx="22" fill="url(#chip)"/>
-      <rect x="140" y="160" width="180" height="160" rx="22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-      <path d="M140 250 320 182v116a22 22 0 0 1-22 22H162a22 22 0 0 1-22-22z" fill="#121e43" opacity=".18"/>
-      <text x="230" y="262" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="62" fill="#fff">IA</text>
-      <path d="M30 400C150 420 250 320 360 280S480 200 520 120" fill="none" stroke="#0b1230" stroke-width="30" stroke-linecap="round" opacity=".5"/>
-      <path d="M30 392C150 412 250 312 360 272S480 192 520 112" fill="none" stroke="url(#fl)" stroke-width="24" stroke-linecap="round"/>
-      <path d="M490 92l52-12-14 52z" fill="#f09e2e"/>
-      <g font-family="Montserrat,sans-serif" font-weight="700" font-size="17">
-        <rect x="346" y="330" width="206" height="44" rx="22" fill="#fff"/>
-        <circle cx="370" cy="352" r="6" fill="#5cba5a" class="pulse"/>
-        <text x="384" y="358" fill="#121e43">Automação ativa</text>
-        <rect x="10" y="90" width="150" height="44" rx="22" fill="#1a2858" stroke="#3aabcd" stroke-width="2"/>
-        <text x="85" y="118" text-anchor="middle" fill="#fff">24 h por dia</text>
-      </g>
-    </svg>
+    <div class="stage" id="stage" role="img" aria-label="Demonstração: assistente de IA da Inova Já respondendo clientes e executando tarefas automaticamente">
+      <div class="glow"></div>
+      <svg class="circ" viewBox="0 0 560 520" aria-hidden="true">
+        <g fill="none" stroke-width="3" stroke-linecap="round">
+          <g stroke="#3aabcd" opacity=".55"><path id="t1" d="M280 260V150l-40-40V40"/><path id="t2" d="M280 260H130l-40-40H30"/><path id="t3" d="M280 260V180l60-60h80l40-40"/><path id="t4" d="M280 260H170l-50 50v90"/></g>
+          <g stroke="#5cba5a" opacity=".55"><path id="t5" d="M280 260v130l40 40v60"/><path id="t6" d="M280 260h150l40 40h70"/><path id="t7" d="M280 260v90h-90l-40 40"/><path id="t8" d="M280 260h120l50-50V120"/></g>
+          <g class="pulses" stroke-width="5">
+            <use href="#t1" stroke="#7fd6f0" style="--d:0s"/><use href="#t2" stroke="#7fd6f0" style="--d:.9s"/><use href="#t3" stroke="#f6b860" style="--d:1.7s"/><use href="#t4" stroke="#7fd6f0" style="--d:2.4s"/>
+            <use href="#t5" stroke="#8fe08d" style="--d:.4s"/><use href="#t6" stroke="#8fe08d" style="--d:1.3s"/><use href="#t7" stroke="#8fe08d" style="--d:2s"/><use href="#t8" stroke="#f6b860" style="--d:2.8s"/>
+          </g>
+        </g>
+        <g fill="#121e43" stroke-width="3"><g stroke="#3aabcd"><circle cx="240" cy="36" r="7"/><circle cx="26" cy="220" r="7"/><circle cx="464" cy="76" r="7"/><circle cx="120" cy="404" r="7"/></g><g stroke="#5cba5a"><circle cx="320" cy="494" r="7"/><circle cx="534" cy="300" r="7"/><circle cx="146" cy="394" r="7"/><circle cx="450" cy="116" r="7"/></g></g>
+      </svg>
+      <div class="chat" id="chat">
+        <div class="ch"><img src="brand/simbolo.webp" alt=""><div><b>Assistente Inova Já</b><span id="cst">online</span></div><i></i></div>
+        <div class="cb" id="cb"></div>
+        <div class="cf"><span>Mensagem</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg></div>
+      </div>
+      <div class="ia">IA</div>
+      <div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span id="tt">Automação ativa</span></div>
+    </div>
   </div>
 </header>
 <div class="flowline"></div>
@@ -274,12 +333,12 @@ footer .logo img{background:#fff;border-radius:10px;padding:3px}
       <p>Novidades, conteúdo sobre tecnologia e inovação e todos os nossos canais oficiais.</p>
     </div>
     <div class="social">
-      <a class="so" href="https://www.linkedin.com/in/inova-j%C3%A1/" target="_blank" rel="noopener" style="--c:#0a66c2"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></i><b>LinkedIn</b><span>Inova Já</span></a>
-      <a class="so" href="https://www.instagram.com/inova.ja/" target="_blank" rel="noopener" style="--c:#d62976"><i style="background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></i><b>Instagram</b><span>@inova.ja</span></a>
-      <a class="so" href="https://github.com/inovaja" target="_blank" rel="noopener" style="--c:#181717"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></i><b>GitHub</b><span>inovaja</span></a>
-      <a class="so" href="https://linktr.ee/InovaJA" target="_blank" rel="noopener" style="--c:#43e55e;--f:#121e43"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 2h3v6.2l4.4-4.4 2.1 2.1-4.5 4.4H22v3h-6.5l4.6 4.5-2.1 2.1-6-6-6 6-2.1-2.1 4.6-4.5H2v-3h6.5L4 5.9 6.1 3.8l4.4 4.4zM10.5 15h3v7h-3z"/></svg></i><b>Linktree</b><span>InovaJA</span></a>
-      <a class="so" href="https://wa.me/5547989274897?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Inova%20J%C3%A1%20Consultoria%20e%20Solu%C3%A7%C3%B5es.%20Poderiam%20me%20ajudar" target="_blank" rel="noopener" style="--c:#25d366"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></i><b>WhatsApp</b><span>(47) 98927-4897</span></a>
-      <a class="so" href="mailto:alison.sassi.consultoria@gmail.com" style="--c:#1f6fa8"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><b>E-mail</b><span>Fale conosco</span></a>
+      <a class="so" href="https://www.linkedin.com/in/inova-j%C3%A1/" target="_blank" rel="noopener" data-a="li" style="--an:hop;--dl:0.0s;--c:#0a66c2"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></i><b>LinkedIn</b><span>Inova Já</span></a>
+      <a class="so" href="https://www.instagram.com/inova.ja/" target="_blank" rel="noopener" data-a="ig" style="--an:snap;--dl:0.6s;--c:#d62976"><i style="background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></i><b>Instagram</b><span>@inova.ja</span></a>
+      <a class="so" href="https://github.com/inovaja" target="_blank" rel="noopener" data-a="gh" style="--an:tilt;--dl:1.2s;--c:#181717"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></i><b>GitHub</b><span>inovaja</span></a>
+      <a class="so" href="https://linktr.ee/InovaJA" target="_blank" rel="noopener" data-a="lt" style="--an:twirl;--dl:1.8s;--c:#43e55e;--f:#121e43"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 2h3v6.2l4.4-4.4 2.1 2.1-4.5 4.4H22v3h-6.5l4.6 4.5-2.1 2.1-6-6-6 6-2.1-2.1 4.6-4.5H2v-3h6.5L4 5.9 6.1 3.8l4.4 4.4zM10.5 15h3v7h-3z"/></svg></i><b>Linktree</b><span>InovaJA</span></a>
+      <a class="so" href="https://wa.me/5547989274897?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Inova%20J%C3%A1%20Consultoria%20e%20Solu%C3%A7%C3%B5es.%20Poderiam%20me%20ajudar" target="_blank" rel="noopener" data-a="wa" style="--an:ring;--dl:2.4s;--c:#25d366"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></i><b>WhatsApp</b><span>(47) 98927-4897</span></a>
+      <a class="so" href="mailto:alison.sassi.consultoria@gmail.com" data-a="mail" style="--an:fly;--dl:3.0s;--c:#1f6fa8"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><b>E-mail</b><span>Fale conosco</span></a>
     </div>
   </div>
 </section>
@@ -342,12 +401,34 @@ const svcs=[
 ];
 $('svcs').innerHTML=svcs.map(([i,t,d,l])=>`<div class="svc">${ic(i)}<h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
-const steps=[['#1f6fa8','Diagnóstico','Entendemos o seu negócio e onde a tecnologia gera mais valor.'],['#3aabcd','Plano','Priorizamos as soluções de maior retorno, com prazos e metas.'],['#5cba5a','Execução','Entregamos em ciclos curtos, com você acompanhando cada etapa.'],['#f09e2e','Evolução','Medimos os resultados e ampliamos o que funciona.']];
-$('steps').innerHTML=steps.map(([c,t,d],n)=>`<div class="step"><b style="background:${c}">${n+1}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+const steps=[['#1f6fa8','Diagnóstico','Entendemos o seu negócio e onde a tecnologia gera mais valor.','diag'],['#3aabcd','Plano','Priorizamos as soluções de maior retorno, com prazos e metas.','plan'],['#5cba5a','Execução','Entregamos em ciclos curtos, com você acompanhando cada etapa.','exec'],['#f09e2e','Evolução','Medimos os resultados e ampliamos o que funciona.','evo']];
+const scenes={diag:`<svg viewBox="0 0 200 130" aria-hidden="true"><rect class="pap" x="34" y="16" width="132" height="98" rx="10"/><rect x="46" y="30" width="108" height="14" rx="4" fill="#3aabcd" class="hl"/><rect x="46" y="54" width="108" height="14" rx="4" fill="#5cba5a" class="hl h2"/><rect x="46" y="78" width="108" height="14" rx="4" fill="#f09e2e" class="hl h3"/><path class="ln" d="M52 37h60M52 61h80M52 85h50"/><g class="mag"><circle cx="64" cy="52" r="17" fill="rgba(255,255,255,.35)" stroke="#1f6fa8" stroke-width="5"/><path d="m76 64 14 14" stroke="#1f6fa8" stroke-width="7" stroke-linecap="round"/></g></svg>`,plan:`<svg viewBox="0 0 200 130" aria-hidden="true"><rect class="pap" x="78" y="14" width="108" height="80" rx="6"/><path d="M132 94v22M112 116h40" class="fig" style="stroke:var(--line)"/><path class="draw" d="M90 36h40M90 50h28" stroke="#1f6fa8" stroke-width="4" stroke-linecap="round" fill="none"/><path class="draw" d="M92 80 112 68l14 6 22-18" stroke="#3aabcd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" style="animation-delay:.6s"/><rect class="gb" x="152" y="62" width="9" height="22" rx="2" fill="#5cba5a"/><rect class="gb" x="164" y="50" width="9" height="34" rx="2" fill="#5cba5a"/><rect class="gb" x="140" y="70" width="9" height="14" rx="2" fill="#5cba5a"/><circle cx="46" cy="40" r="11" class="fig" style="fill:var(--card)"/><path class="fig" d="M46 51v38M46 89l-12 28M46 89l12 28M46 62l-14 16"/><g class="arm"><path class="fig" d="M46 62l18 0l14-18"/><path d="M76 46l6-8" stroke="#f09e2e" stroke-width="5" stroke-linecap="round"/></g></svg>`,exec:`<svg viewBox="0 0 200 130" aria-hidden="true"><rect x="40" y="14" width="120" height="80" rx="8" fill="#121e43"/><rect x="28" y="94" width="144" height="12" rx="6" class="pap"/><g class="code"><rect x="52" y="28" width="46" height="6" rx="3" fill="#3aabcd"/><rect x="62" y="40" width="64" height="6" rx="3" fill="#5cba5a" style="animation-delay:.9s;animation-fill-mode:backwards"/><rect x="62" y="52" width="40" height="6" rx="3" fill="#f09e2e" style="animation-delay:1.8s;animation-fill-mode:backwards"/><rect x="72" y="64" width="56" height="6" rx="3" fill="#8fd0ea" style="animation-delay:2.7s;animation-fill-mode:backwards"/><rect x="52" y="76" width="30" height="6" rx="3" fill="#3aabcd" style="animation-delay:3.6s;animation-fill-mode:backwards"/></g><rect x="86" y="75" width="3" height="9" fill="#fff" class="blink"/><g class="gear"><circle cx="166" cy="26" r="13" fill="#f09e2e"/><circle cx="166" cy="26" r="5" fill="var(--soft)"/><path d="M166 8v6M166 38v6M148 26h6M178 26h6M153 13l4 4M175 35l4 4M153 39l4-4M175 17l4-4" stroke="#f09e2e" stroke-width="5" stroke-linecap="round"/></g></svg>`,evo:`<svg viewBox="0 0 200 130" aria-hidden="true"><path class="fig" d="M30 16v96h150" style="stroke:var(--mute)"/><rect class="gb" x="44" y="94" width="14" height="18" rx="2" fill="#3aabcd" opacity=".5"/><rect class="gb" x="70" y="86" width="14" height="26" rx="2" fill="#3aabcd" opacity=".5"/><rect class="gb" x="96" y="72" width="14" height="40" rx="2" fill="#3aabcd" opacity=".5"/><path class="exp" d="M36 104C90 102 120 90 140 64S160 30 168 18" stroke="#5cba5a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="m160 14 14-2-3 14z" fill="#5cba5a" class="hl" style="animation-duration:5s"/><g font-family="Montserrat,sans-serif" font-weight="800" font-size="11" text-anchor="middle"><g class="coin" style="--x:-18px;animation-delay:0s"><circle cx="160" cy="56" r="10" fill="#f09e2e"/><text x="160" y="60" fill="#fff">$</text></g><g class="coin" style="--x:10px;animation-delay:1s"><circle cx="148" cy="64" r="10" fill="#f6b860"/><text x="148" y="68" fill="#fff">$</text></g><g class="coin" style="--x:-30px;animation-delay:2s"><circle cx="168" cy="50" r="10" fill="#f09e2e"/><text x="168" y="54" fill="#fff">$</text></g></g></svg>`};
+$('steps').innerHTML='<div class="track" aria-hidden="true"><i class="fill"></i><i class="dot"></i></div>'+steps.map(([c,t,d,k],n)=>`<div class="step" style="--c:${c};--h:${n*2}s"><b>${n+1}</b><div class="scene">${scenes[k]}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+{const tr=document.querySelector('.track'),ro=new ResizeObserver(()=>tr.style.setProperty('--tw',tr.clientWidth+'px'));ro.observe(tr);}
 
 
 {const n=new Date(),m=(n.getFullYear()-2025)*12+n.getMonth()-2;if(m>0)$('horas').textContent='+'+(m*48).toLocaleString('pt-BR');
 const a=(n.getFullYear()-2024)*12+n.getMonth()-9,y=Math.floor(a/12);if(y>=1)$('anos').textContent=(a%12?'Mais de ':'')+y+(y>1?' anos':' ano')+' transformando empresas';}
+
+{const st=$('stage'),hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();st.style.setProperty('--mx',Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width/2))).toFixed(3));st.style.setProperty('--my',Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(r.height/2))).toFixed(3))});
+hero.addEventListener('pointerleave',()=>{st.style.setProperty('--mx',0);st.style.setProperty('--my',0)});
+const convs=[
+ ['Oi! Qual o prazo de entrega do meu pedido 4821?','Oi, Ana! O pedido 4821 saiu para entrega hoje às 9h e chega até amanhã. Quer receber o rastreio por aqui?','Pedido consultado no sistema'],
+ ['Vocês têm horário amanhã à tarde?','Temos sim! Às 14h ou às 16h30. Posso reservar um deles para você?','Agenda atualizada sozinha'],
+ ['Preciso da segunda via do boleto.','Pronto! Enviei a segunda via para o seu e-mail cadastrado. Posso ajudar em mais alguma coisa?','Boleto gerado e enviado']];
+const cb=$('cb'),cst=$('cst'),toast=$('toast'),tt=$('tt'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const add=(cls,txt)=>{const m=document.createElement('div');m.className='msg '+cls;m.textContent=txt;cb.append(m);while(cb.children.length>4)cb.firstChild.remove();return m};
+const hhmm=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const [q,a,t]=convs[0];add('u',q);add('b',a);tt.textContent=t}
+else (async()=>{let i=0;for(;;){const [q,a,t]=convs[i++%convs.length];
+  cb.replaceChildren();toast.classList.remove('go');await wait(500);
+  add('u',q);await wait(900);
+  cst.textContent='digitando…';const d=add('b','');d.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';await wait(1400);
+  d.textContent='';d.classList.add('cur');for(const ch of a){d.textContent+=ch;await wait(ch===' '?18:30)}
+  d.classList.remove('cur');const sm=document.createElement('small');sm.textContent=hhmm()+' · resposta automática';d.append(sm);cst.textContent='online';
+  tt.textContent=t;void toast.offsetWidth;toast.classList.add('go');await wait(3600)}})();
+}
 $('cpem').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('em').textContent);b.textContent='Copiado'}catch{b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar e-mail',2000)});
 
 $('f').addEventListener('submit',e=>{
